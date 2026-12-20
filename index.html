@@ -1,0 +1,1147 @@
+<!DOCTYPE html>
+<html lang="lld">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tradü in Anpezan</title>
+  <meta name="description" content="Tradüj testo e audio da ogni lengua in anpezan, la lengua de Anpezo.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --snow: #fbfaf7;
+      --paper: #f3f1ec;
+      --ink: #1f2a2a;
+      --muted: #5a6664;
+      --green: #2f6a4f;
+      --green-dark: #1f4a37;
+      --sky: #6fa3c8;
+      --sky-pale: #eaf2f8;
+      --rock: #d9d6cf;
+      --line: #d8ddd9;
+      --white: #ffffff;
+      --radius: 14px;
+      --shadow: 0 8px 28px rgba(31, 42, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Source Sans 3", system-ui, -apple-system, sans-serif;
+      color: var(--ink);
+      background: var(--snow);
+      line-height: 1.55;
+      font-size: 18px;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: var(--green-dark); }
+
+    /* Top band - Ladin flag colors */
+    .flag-band {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      height: 7px;
+      width: 100%;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .flag-band span:nth-child(1) { background: #3a86b8; }
+    .flag-band span:nth-child(2) { background: #f4f4f1; }
+    .flag-band span:nth-child(3) { background: #3e8a5a; }
+
+    .wrap {
+      width: min(1120px, calc(100% - 48px));
+      margin: 0 auto;
+    }
+
+    /* Header */
+    header {
+      padding: 22px 0;
+      border-bottom: 1px solid var(--line);
+      background: rgba(251, 250, 247, 0.92);
+      backdrop-filter: blur(8px);
+      position: sticky;
+      top: 7px;
+      z-index: 10;
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+      color: var(--ink);
+    }
+    .brand-mark {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(160deg, #6fa3c8 0%, #6fa3c8 33%, #f2f2ef 33%, #f2f2ef 66%, #4a9466 66%);
+      border: 1px solid #d6ddd8;
+      flex-shrink: 0;
+    }
+    .brand-name {
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+    }
+    .brand-name small {
+      display: block;
+      font-family: "Source Sans 3", sans-serif;
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--muted);
+      letter-spacing: 0.02em;
+      margin-top: 3px;
+    }
+    .nav-links {
+      display: flex;
+      gap: 10px 22px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.96rem;
+      font-weight: 500;
+    }
+    .nav-links a:hover { color: var(--green-dark); }
+    .nav-cta {
+      background: var(--green);
+      color: #fff !important;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-weight: 600 !important;
+      transition: background 0.18s;
+    }
+    .nav-cta:hover { background: var(--green-dark); }
+
+    /* Hero */
+    .hero {
+      padding: 72px 0 56px;
+      background:
+        radial-gradient(ellipse 900px 500px at 85% -10%, #dcebe8 0%, transparent 70%),
+        radial-gradient(ellipse 600px 400px at 10% 80%, #edf3ea 0%, transparent 70%),
+        var(--snow);
+      border-bottom: 1px solid var(--line);
+      overflow: hidden;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: 48px;
+      align-items: end;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--green);
+      margin-bottom: 20px;
+    }
+    .eyebrow::before {
+      content: "";
+      width: 28px;
+      height: 2px;
+      background: var(--green);
+      border-radius: 2px;
+    }
+    h1 {
+      font-family: "Fraunces", Georgia, serif;
+      font-size: clamp(2.4rem, 5.5vw, 4.2rem);
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      margin: 0 0 22px;
+      font-weight: 700;
+      color: #182523;
+      max-width: 760px;
+    }
+    h1 .accent { color: var(--green); }
+    .lead {
+      font-size: 1.22rem;
+      color: #3f4d4b;
+      max-width: 640px;
+      margin: 0 0 32px;
+      line-height: 1.7;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 28px;
+      border-radius: 9px;
+      font-size: 1rem;
+      font-weight: 600;
+      font-family: inherit;
+      border: 1px solid transparent;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.18s;
+    }
+    .btn-primary {
+      background: var(--green);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--green-dark); transform: translateY(-1px); }
+    .btn-secondary {
+      background: transparent;
+      color: var(--ink);
+      border-color: #bfcac6;
+    }
+    .btn-secondary:hover { border-color: var(--green); color: var(--green-dark); background: #f6f9f7; }
+
+    .hero-aside {
+      padding: 28px 0 10px;
+    }
+    .mountain-card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 32px 32px 28px;
+      box-shadow: var(--shadow);
+      position: relative;
+    }
+    .mountain-card .greeting {
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 2rem;
+      color: var(--green-dark);
+      margin: 0 0 6px;
+    }
+    .mountain-card .greeting-sub {
+      color: var(--muted);
+      margin: 0 0 24px;
+      font-size: 1rem;
+    }
+    .phrase-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 0;
+    }
+    .phrase-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 12px 0;
+      border-top: 1px solid #eaeeec;
+      font-size: 0.96rem;
+    }
+    .phrase-list .anp {
+      font-weight: 600;
+      color: #1e3a32;
+    }
+    .phrase-list .meaning {
+      color: var(--muted);
+      text-align: right;
+      font-size: 0.92rem;
+    }
+    .card-note {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid #eaeeec;
+      font-size: 0.84rem;
+      color: #6a7674;
+      line-height: 1.6;
+    }
+
+    /* Section shared */
+    section { padding: 72px 0; }
+    .section-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--green);
+      margin-bottom: 14px;
+    }
+    .section-label::before {
+      content: "";
+      width: 20px;
+      height: 2px;
+      background: #7fb08f;
+      border-radius: 2px;
+    }
+    h2 {
+      font-family: "Fraunces", Georgia, serif;
+      font-size: clamp(1.9rem, 4vw, 3rem);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin: 0 0 16px;
+      color: #182523;
+      max-width: 720px;
+    }
+    .section-intro {
+      color: var(--muted);
+      font-size: 1.1rem;
+      max-width: 660px;
+      margin: 0 0 36px;
+      line-height: 1.75;
+    }
+
+    /* Translator */
+    .translator {
+      background: var(--paper);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+    .translator-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+      gap: 32px;
+      align-items: start;
+    }
+    .translator-panel {
+      background: var(--white);
+      border: 1px solid #d5ddda;
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .panel-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--line);
+      background: #fafbf9;
+      flex-wrap: wrap;
+    }
+    .lang-pair {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .lang-pill {
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      border: 1px solid #ccd8d2;
+      background: #fff;
+      color: var(--ink);
+      font-family: inherit;
+    }
+    select.lang-pill { cursor: pointer; padding-right: 10px; }
+    .lang-arrow {
+      color: var(--muted);
+      font-size: 1.1rem;
+      padding: 0 4px;
+    }
+    .lang-pill.fixed {
+      background: #edf6f0;
+      border-color: #b9d4c5;
+      color: var(--green-dark);
+    }
+    .mode-tabs {
+      display: flex;
+      gap: 6px;
+    }
+    .mode-tab {
+      padding: 8px 14px;
+      border-radius: 7px;
+      border: 1px solid transparent;
+      background: transparent;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .mode-tab:hover { color: var(--ink); background: #f0f3f1; }
+    .mode-tab.active {
+      background: #fff;
+      border-color: #ccd8d2;
+      color: var(--green-dark);
+    }
+    .panel-body {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 320px;
+    }
+    .input-side {
+      border-right: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+    }
+    .output-side {
+      display: flex;
+      flex-direction: column;
+      background: #fbfcfa;
+    }
+    .side-label {
+      padding: 14px 20px 0;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #7a8684;
+    }
+    .text-area {
+      flex: 1;
+      width: 100%;
+      min-height: 220px;
+      padding: 14px 20px 20px;
+      border: none;
+      outline: none;
+      resize: vertical;
+      font-family: "Source Sans 3", sans-serif;
+      font-size: 1.08rem;
+      line-height: 1.7;
+      color: var(--ink);
+      background: transparent;
+    }
+    .text-area::placeholder { color: #9aa5a2; }
+    .output-text {
+      flex: 1;
+      padding: 14px 20px 20px;
+      font-size: 1.08rem;
+      line-height: 1.7;
+      color: #4f5c5a;
+      min-height: 220px;
+    }
+    .output-placeholder {
+      color: #97a3a0;
+      font-style: italic;
+    }
+    .panel-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 14px 20px;
+      border-top: 1px solid var(--line);
+      background: #fafbf9;
+      flex-wrap: wrap;
+    }
+    .panel-tools {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .tool-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 14px;
+      border-radius: 8px;
+      border: 1px solid #d2dbd7;
+      background: #fff;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: #445250;
+      cursor: pointer;
+    }
+    .tool-btn:hover { border-color: #9fb5a8; color: var(--green-dark); }
+    .tool-btn svg { width: 16px; height: 16px; flex-shrink: 0; }
+    .char-count {
+      font-size: 0.82rem;
+      color: #7e8a88;
+      margin-left: 6px;
+    }
+    .translate-btn {
+      padding: 12px 26px;
+      background: var(--green);
+      color: #fff;
+      border: none;
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 0.98rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.18s;
+    }
+    .translate-btn:hover { background: var(--green-dark); }
+
+    /* Audio drop zone */
+    .audio-zone {
+      display: none;
+      margin: 16px 20px 20px;
+      border: 2px dashed #bfd0c8;
+      border-radius: 12px;
+      padding: 32px 24px;
+      text-align: center;
+      background: #f7faf8;
+      color: var(--muted);
+    }
+    .audio-zone.visible { display: block; }
+    .audio-zone strong { display: block; color: var(--ink); margin-bottom: 6px; font-size: 1rem; }
+    .audio-zone p { margin: 0; font-size: 0.92rem; }
+    .audio-zone .formats { margin-top: 10px; font-size: 0.8rem; color: #7d8987; }
+
+    /* Side info */
+    .info-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .info-card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 24px;
+    }
+    .info-card h3 {
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 1.2rem;
+      margin: 0 0 10px;
+      color: #1d302a;
+    }
+    .info-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.96rem;
+      line-height: 1.7;
+    }
+    .info-card ul {
+      margin: 12px 0 0;
+      padding-left: 18px;
+      color: var(--muted);
+      font-size: 0.94rem;
+      line-height: 1.8;
+    }
+    .info-card .tag {
+      display: inline-block;
+      margin-top: 14px;
+      padding: 5px 10px;
+      background: #f0f5f2;
+      color: #4f6a5d;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    /* Features */
+    .features { background: var(--snow); }
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+    }
+    .feature {
+      padding: 28px 26px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: #fff;
+    }
+    .feature-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 18px;
+      font-size: 22px;
+    }
+    .feature-icon.green { background: #eaf3ee; }
+    .feature-icon.blue { background: #ebf3f9; }
+    .feature-icon.stone { background: #f2f0eb; }
+    .feature h3 {
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 1.28rem;
+      margin: 0 0 10px;
+      color: #1d302a;
+    }
+    .feature p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.96rem;
+      line-height: 1.75;
+    }
+
+    /* How it works */
+    .how {
+      background: #f6f8f6;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 28px;
+      margin-top: 10px;
+    }
+    .step {
+      position: relative;
+      padding-top: 8px;
+    }
+    .step-num {
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 3rem;
+      line-height: 1;
+      color: #cddbd3;
+      font-weight: 700;
+      margin-bottom: 14px;
+      display: block;
+    }
+    .step h3 {
+      font-size: 1.1rem;
+      margin: 0 0 8px;
+      color: #1e302a;
+      font-weight: 600;
+    }
+    .step p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+      line-height: 1.75;
+      max-width: 300px;
+    }
+
+    /* About / language */
+    .about-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 48px;
+      align-items: center;
+    }
+    .about-visual {
+      background: linear-gradient(180deg, #eaf2f8 0%, #eef4ef 55%, #f5f2ea 100%);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 40px 36px;
+      min-height: 360px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      position: relative;
+      overflow: hidden;
+    }
+    .mountain-svg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+    }
+    .about-quote {
+      position: relative;
+      background: rgba(255,255,255,0.88);
+      backdrop-filter: blur(4px);
+      padding: 24px 26px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,0.7);
+      max-width: 420px;
+      box-shadow: 0 6px 20px rgba(31,42,42,0.06);
+    }
+    .about-quote p {
+      margin: 0 0 10px;
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 1.35rem;
+      line-height: 1.45;
+      color: #1f3630;
+    }
+    .about-quote span {
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+    .about-copy p {
+      color: var(--muted);
+      font-size: 1.04rem;
+      line-height: 1.85;
+      margin: 0 0 16px;
+      max-width: 540px;
+    }
+    .about-copy p strong { color: #2e3d3b; }
+
+    /* CTA / contact */
+    .cta-band {
+      padding: 64px 0;
+      background: var(--green-dark);
+      color: #fff;
+    }
+    .cta-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 32px;
+      flex-wrap: wrap;
+    }
+    .cta-band h2 {
+      color: #fff;
+      margin-bottom: 10px;
+      max-width: 600px;
+    }
+    .cta-band p {
+      color: #d3e3da;
+      margin: 0;
+      font-size: 1.06rem;
+      max-width: 560px;
+      line-height: 1.75;
+    }
+    .btn-light {
+      background: #fff;
+      color: var(--green-dark);
+      padding: 14px 28px;
+      border-radius: 9px;
+      font-weight: 600;
+      text-decoration: none;
+      font-size: 1rem;
+      display: inline-flex;
+      align-items: center;
+      white-space: nowrap;
+      transition: transform 0.18s;
+    }
+    .btn-light:hover { transform: translateY(-1px); }
+
+    /* Footer */
+    footer {
+      padding: 40px 0 48px;
+      background: #182422;
+      color: #b8c7c2;
+      font-size: 0.92rem;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr 1fr;
+      gap: 40px;
+      padding-bottom: 28px;
+      border-bottom: 1px solid #304240;
+      margin-bottom: 24px;
+    }
+    .footer-brand {
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 1.35rem;
+      color: #f0f4f2;
+      margin-bottom: 10px;
+    }
+    .footer-grid p {
+      margin: 0;
+      line-height: 1.75;
+      max-width: 320px;
+      color: #9fb0aa;
+    }
+    .footer-col h4 {
+      margin: 0 0 12px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #d7e3de;
+    }
+    .footer-col ul { list-style: none; margin: 0; padding: 0; }
+    .footer-col li { margin-bottom: 8px; }
+    .footer-col a { color: #a9bab4; text-decoration: none; }
+    .footer-col a:hover { color: #fff; }
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      color: #829490;
+      font-size: 0.84rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 980px) {
+      .hero-grid, .translator-layout, .about-grid { grid-template-columns: 1fr; }
+      .panel-body { grid-template-columns: 1fr; }
+      .input-side { border-right: none; border-bottom: 1px solid var(--line); }
+      .feature-grid, .steps { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; gap: 28px; }
+      .hero { padding: 48px 0 40px; }
+    }
+    @media (max-width: 640px) {
+      .wrap { width: min(1120px, calc(100% - 40px)); }
+      .nav-links { width: 100%; }
+      .panel-top { flex-direction: column; align-items: flex-start; }
+      .hero-actions { flex-direction: column; align-items: flex-start; }
+      .btn { width: 100%; justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+  <div class="flag-band" aria-hidden="true"><span></span><span></span><span></span></div>
+
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#casa" aria-label="Tradü in Anpezan - casa">
+        <div class="brand-mark" aria-hidden="true"></div>
+        <div class="brand-name">
+          Tradü in Anpezan
+          <small>Ra lengua de Anpezo, par dute ra jent</small>
+        </div>
+      </a>
+      <nav aria-label="Navigazion prinzipala">
+        <ul class="nav-links">
+          <li><a href="#traduj">Tradüj</a></li>
+          <li><a href="#cemodo">Cemodo che l fona</a></li>
+          <li><a href="#parche">Parché anpezan</a></li>
+          <li><a href="#scrine" class="nav-cta">Scrine</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="casa">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Da Anpezo, par ra Dolomites e par l mondo</p>
+          <h1>Ogni parora, <span class="accent">in anpezan.</span></h1>
+          <p class="lead">
+            Chesto l é l post par tradüje dut in anpezan: testo e audio, da ogni lengua.
+            Sensa perduse l ton, ra cura e l spirit de ra parores de Anpezo.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#traduj">Taca a tradüje</a>
+            <a class="btn btn-secondary" href="#cemodo">Vede cemodo che l fona</a>
+          </div>
+        </div>
+
+        <aside class="hero-aside" aria-label="Parores in anpezan">
+          <div class="mountain-card">
+            <p class="greeting">Bondì!</p>
+            <p class="greeting-sub">Coche se saludon in Anpezo</p>
+            <ul class="phrase-list">
+              <li><span class="anp">Bondì</span> <span class="meaning">Bun dé / ciao</span></li>
+              <li><span class="anp">Bona sera</span> <span class="meaning">Bona sera</span></li>
+              <li><span class="anp">Grazie</span> <span class="meaning">Grazie</span></li>
+              <li><span class="anp">Prego</span> <span class="meaning">De gnente</span></li>
+              <li><span class="anp">Cemodo stasto?</span> <span class="meaning">Cemodo stas?</span></li>
+            </ul>
+            <p class="card-note">L anpezan l é ra lengua ladina de Cortina d'Anpezo, ra vos de ra nostra valada.</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- TRANSLATOR -->
+    <section class="translator" id="traduj" aria-labelledby="traduj-titolo">
+      <div class="wrap">
+        <p class="section-label">L tradutor</p>
+        <h2 id="traduj-titolo">Scrì o carga, e tabe ra parora in anpezan</h2>
+        <p class="section-intro">
+          Mete rento l to testo o l to audio. Nos se ciapon sù de portà dut in anpezan,
+          ciar e giusto, par che ogni parora la somee ra toa.
+        </p>
+
+        <div class="translator-layout">
+          <div class="translator-panel">
+            <div class="panel-top">
+              <div class="lang-pair">
+                <label for="da-lengua" class="visually-hidden" style="position:absolute;left:-9999px;">Da che lengua</label>
+                <select id="da-lengua" class="lang-pill">
+                  <option value="auto" selected>Ogni lengua (reconosse da sé)</option>
+                  <option value="it">Talian</option>
+                  <option value="en">Inglese</option>
+                  <option value="de">Todèsc</option>
+                  <option value="fr">Franzese</option>
+                  <option value="es">Spagnol</option>
+                  <option value="lld">Ladin (autra valada)</option>
+                </select>
+                <span class="lang-arrow" aria-hidden="true">&rarr;</span>
+                <span class="lang-pill fixed" aria-label="Lengua de desti: Anpezan">Anpezan</span>
+              </div>
+              <div class="mode-tabs" role="tablist" aria-label="Tipo de contegnù">
+                <button class="mode-tab active" role="tab" aria-selected="true" aria-controls="tab-testo" id="btn-testo" data-mode="testo">Testo</button>
+                <button class="mode-tab" role="tab" aria-selected="false" aria-controls="tab-audio" id="btn-audio" data-mode="audio">Audio</button>
+              </div>
+            </div>
+
+            <div class="panel-body" id="tab-testo" role="tabpanel" aria-labelledby="btn-testo">
+              <div class="input-side">
+                <div class="side-label">El to testo</div>
+                <textarea id="input-testo" class="text-area" placeholder="Scrì chi el testo che te vos tradüje in anpezan..."></textarea>
+                <div class="audio-zone" id="audio-zone" aria-hidden="true">
+                  <strong>Trascina chi l to audio</strong>
+                  <p>o ciama sun file par cargà na registrazion o n messajo vocale.</p>
+                  <p class="formats">Formai: MP3, WAV, M4A, OGG</p>
+                </div>
+              </div>
+              <div class="output-side">
+                <div class="side-label">In anpezan</div>
+                <div class="output-text" id="output-testo" aria-live="polite">
+                  <span class="output-placeholder">Chi te vedaras l to testo in anpezan...</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="panel-bottom">
+              <div class="panel-tools">
+                <button class="tool-btn" type="button" id="btn-neta" title="Neta l testo">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 7l1 12h10l1-12"/><path d="M9 7V5h6v2"/><path d="M4 7h16"/></svg>
+                  Neta
+                </button>
+                <button class="tool-btn" type="button" id="btn-copia" title="Copia l risultà">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="9" y="9" width="10" height="10" rx="2"/><path d="M7 15H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v1"/></svg>
+                  Copia
+                </button>
+                <span class="char-count" id="char-count">0 parores</span>
+              </div>
+              <button class="translate-btn" type="button" id="btn-traduj">Tradüj in anpezan</button>
+            </div>
+          </div>
+
+          <div class="info-stack">
+            <div class="info-card">
+              <h3>Che coso che te podes tradüje</h3>
+              <p>Duto che l é parora. Nos la porton in anpezan da ogni lengua e da ogni formato, foro che dal video.</p>
+              <ul>
+                <li><strong>Testo</strong> — messajes, leteres, pajines, documenti</li>
+                <li><strong>Audio</strong> — vos, registrazions, messajes vocai</li>
+              </ul>
+              <span class="tag">Video: no par ades</span>
+            </div>
+            <div class="info-card">
+              <h3>Fato par Anpezo</h3>
+              <p>
+                No l é na traduzion cussì par fajan. L é un laoro fato co respeto par ra lengua
+                anpezana, par tegnila viva e par fala con dute ra jent.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="how" id="cemodo" aria-labelledby="cemodo-titolo">
+      <div class="wrap">
+        <p class="section-label">Cemodo che l fona</p>
+        <h2 id="cemodo-titolo">Tre pas, e ra parora la é anpezana</h2>
+        <p class="section-intro">Senzia conplichezion. Te metes rento, nos traduzon, e te te ciapes su l risultà in anpezan.</p>
+
+        <div class="steps">
+          <div class="step">
+            <span class="step-num">1</span>
+            <h3>Mete rento</h3>
+            <p>Scrì l to testo o carga n audio. Te podes partì da ogni lengua, che la varda la reconosse da sé.</p>
+          </div>
+          <div class="step">
+            <span class="step-num">2</span>
+            <h3>Nos traduzon</h3>
+            <p>Ra parora la passa in anpezan tegnindo l senso, l ton e ra manera giusta de dì ra roba.</p>
+          </div>
+          <div class="step">
+            <span class="step-num">3</span>
+            <h3>Tòl su e dòra</h3>
+            <p>Te liejes, te copies o te ascoltes l risultà. Pronto da mandà, da lesse o da spartì.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="features" id="cose" aria-labelledby="cose-titolo">
+      <div class="wrap">
+        <p class="section-label">Cossa che l dá</p>
+        <h2 id="cose-titolo">Na man par parlà anpezan, dapartut</h2>
+        <p class="section-intro">Un sbrico de laoro par tegnì viva ra lengua de Anpezo ogni dì, ance online.</p>
+
+        <div class="feature-grid">
+          <article class="feature">
+            <div class="feature-icon green" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2f6a4f" stroke-width="1.8"><path d="M4 7h11a3 3 0 0 1 0 6H9"/><path d="M7 10 4 7l3-3"/><path d="M20 17H9a3 3 0 0 1 0-6h6"/><path d="M17 14l3 3-3 3"/></svg>
+            </div>
+            <h3>Da ogni lengua</h3>
+            <p>Talian, inglese, todèsc o calche autra lengua: no conta da ndo che te vignes, l risultà l riva in anpezan.</p>
+          </article>
+
+          <article class="feature">
+            <div class="feature-icon blue" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#4a7fa8" stroke-width="1.8"><path d="M12 3v10"/><path d="M8 9l4 4 4-4"/><rect x="4" y="17" width="16" height="3" rx="1.5"/></svg>
+            </div>
+            <h3>Testo e audio</h3>
+            <p>Scrì o parla. Nos ciapon su ance i messajes vocai, parché ra lengua la vive ance co ra vos.</p>
+          </article>
+
+          <article class="feature">
+            <div class="feature-icon stone" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#6a675f" stroke-width="1.8"><path d="M12 21s-7-4.5-7-10.2a4.2 4.2 0 0 1 7-2.6 4.2 4.2 0 0 1 7 2.6C19 16.5 12 21 12 21Z"/></svg>
+            </div>
+            <h3>Co l cor de Anpezo</h3>
+            <p>Fato par ra comunità de Cortina d'Anpezo, co respeto par ra maniera de parlà che la é nostra.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="about" id="parche" aria-labelledby="parche-titolo">
+      <div class="wrap about-grid">
+        <div class="about-visual" aria-hidden="true">
+          <svg class="mountain-svg" viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMax slice">
+            <defs>
+              <linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#d7e8f5"/>
+                <stop offset="100%" stop-color="#eef4ef"/>
+              </linearGradient>
+            </defs>
+            <rect width="800" height="600" fill="url(#skyG)"/>
+            <circle cx="620" cy="120" r="46" fill="#f6e7b2" opacity="0.9"/>
+            <path d="M0 340 L120 200 L240 290 L380 120 L520 260 L640 160 L800 280 L800 600 L0 600 Z" fill="#b9c9c2" opacity="0.55"/>
+            <path d="M0 420 L100 300 L220 360 L360 210 L500 340 L660 250 L800 340 L800 600 L0 600 Z" fill="#8ea7a0" opacity="0.45"/>
+            <path d="M-20 600 L120 420 L210 470 L340 340 L430 400 L560 330 L700 420 L840 380 L840 600 Z" fill="#6f8f82" opacity="0.35"/>
+            <path d="M0 520 C120 500, 200 540, 320 515 C440 490, 520 535, 640 510 C720 495, 760 505, 800 500 L800 600 L0 600 Z" fill="#7ea98a" opacity="0.35"/>
+            <path d="M0 560 C140 545, 240 570, 360 552 C500 532, 600 565, 800 545 L800 600 L0 600 Z" fill="#6a9678" opacity="0.30"/>
+          </svg>
+          <div class="about-quote">
+            <p>&ldquo;Ra lengua l é l cor de na valada.&rdquo;</p>
+            <span>Parlà anpezan l é tegnì viva Anpezo.</span>
+          </div>
+        </div>
+
+        <div class="about-copy">
+          <p class="section-label">Parché chesto laoro</p>
+          <h2 id="parche-titolo">L anpezan l merita de esse sentù dapartut</h2>
+          <p>
+            L anpezan l é l ladin de <strong>Cortina d'Anpezo</strong>, na lengua co ra so storia,
+            ra so vos e l so modo de vardà l mondo. La é na richeza de ra Dolomites che la va tegnuda a man.
+          </p>
+          <p>
+            Chesto sito l nasce par na roba sempliza: dà a chi che vos na manera fázil
+            de portà parores, messajes e audio <strong>in anpezan</strong>, da qualunque lengua che i vegne.
+            Coscì ra lengua la sta anter ra jent, no solo sui libri.
+          </p>
+          <p>
+            Oji l traduzon testo e audio. El video, par ades, l sta fora. Ma l laoro l va inant, pas a pas.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-band" id="scrine" aria-labelledby="scrine-titolo">
+      <div class="wrap cta-inner">
+        <div>
+          <h2 id="scrine-titolo">Te vos judà o te as na idea?</h2>
+          <p>Chesto l é un projeto che cresse. Se te as parores, sugerimenc o te vos dà na man, scrine.</p>
+        </div>
+        <a class="btn-light" href="mailto:ciao@tradujanpezan.it">Scrine un messajo</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">Tradü in Anpezan</div>
+          <p>Un posto pìcol par na lengua granda. Fat co respeto a Anpezo e a ra so jent.</p>
+        </div>
+        <div class="footer-col">
+          <h4>El sito</h4>
+          <ul>
+            <li><a href="#traduj">Tradüj</a></li>
+            <li><a href="#cemodo">Cemodo che l fona</a></li>
+            <li><a href="#parche">Parché anpezan</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Anpezo</h4>
+          <ul>
+            <li><span style="color:#a9bab4;">Cortina d'Anpezo, Dolomites</span></li>
+            <li><span style="color:#a9bab4;">Lengua: ladin anpezan</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Tradü in Anpezan. Dute i diric reservai.</span>
+        <span>Fat co amor par ra lengua de Anpezo.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const btnTesto = document.getElementById('btn-testo');
+      const btnAudio = document.getElementById('btn-audio');
+      const inputTesto = document.getElementById('input-testo');
+      const audioZone = document.getElementById('audio-zone');
+      const output = document.getElementById('output-testo');
+      const charCount = document.getElementById('char-count');
+      const btnNeta = document.getElementById('btn-neta');
+      const btnCopia = document.getElementById('btn-copia');
+      const btnTraduj = document.getElementById('btn-traduj');
+
+      function setMode(mode) {
+        const isAudio = mode === 'audio';
+        btnTesto.classList.toggle('active', !isAudio);
+        btnAudio.classList.toggle('active', isAudio);
+        btnTesto.setAttribute('aria-selected', String(!isAudio));
+        btnAudio.setAttribute('aria-selected', String(isAudio));
+        inputTesto.style.display = isAudio ? 'none' : 'block';
+        audioZone.classList.toggle('visible', isAudio);
+        audioZone.setAttribute('aria-hidden', String(!isAudio));
+      }
+
+      btnTesto.addEventListener('click', function () { setMode('testo'); });
+      btnAudio.addEventListener('click', function () { setMode('audio'); });
+
+      function updateCount() {
+        const text = inputTesto.value.trim();
+        const words = text ? text.split(/\s+/).length : 0;
+        const label = words === 1 ? 'parora' : 'parores';
+        charCount.textContent = words + ' ' + label;
+      }
+      inputTesto.addEventListener('input', updateCount);
+
+      btnNeta.addEventListener('click', function () {
+        inputTesto.value = '';
+        output.innerHTML = '<span class="output-placeholder">Chi te vedaras l to testo in anpezan...</span>';
+        updateCount();
+        inputTesto.focus();
+      });
+
+      btnCopia.addEventListener('click', function () {
+        const text = output.innerText.trim();
+        if (!text || text.indexOf('Chi te vedaras') === 0) return;
+        navigator.clipboard.writeText(text).then(function () {
+          const original = btnCopia.innerHTML;
+          btnCopia.textContent = 'Copià!';
+          setTimeout(function () { btnCopia.innerHTML = original; }, 1400);
+        }).catch(function () {});
+      });
+
+      btnTraduj.addEventListener('click', function () {
+        const text = inputTesto.value.trim();
+        if (btnAudio.classList.contains('active')) {
+          output.innerHTML = '<span class="output-placeholder">Carea n audio par podé fa ra traduzion in anpezan. (Da vagnì.)</span>';
+          return;
+        }
+        if (!text) {
+          output.innerHTML = '<span class="output-placeholder">Scrì calche parora primes, e po struca "Tradüj in anpezan".</span>';
+          inputTesto.focus();
+          return;
+        }
+        output.innerHTML = '<span class="output-placeholder">Ra traduzion in anpezan la rivarà chi. Par ades chesta l é na veduda de cemodo che l sit el sarà.</span>';
+      });
+    })();
+  </script>
+</body>
+</html>
